@@ -4,20 +4,30 @@ import joblib, re, base64, os
 st.set_page_config(page_title="Comment Classifier", page_icon="💬", layout="centered")
 
 # ---------- Background image ----------
-# Change to "bg1.jpg", "bg2.jpg", "bg3.jpg" or "bg4.jpg" to switch the background
-BG_FILE = "bg4.jpg"
+# Change to "bg1", "bg2", "bg3" or "bg4" to switch the background
+BG_NAME = "bg3"
 
-def bg_css(path):
-    if not os.path.exists(path):
-        return "background: linear-gradient(135deg,#667eea,#764ba2,#f093fb,#4facfe);"
+def b64(path):
     with open(path, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode()
-    return f'''background-image: url("data:image/jpeg;base64,{b64}");
-    background-size: cover; background-position: center; background-repeat: no-repeat;'''
+        return base64.b64encode(f.read()).decode()
+
+def bg_css(name):
+    d, m = f"{name}_desktop.jpg", f"{name}_mobile.jpg"
+    if not (os.path.exists(d) and os.path.exists(m)):
+        return ".stApp { background: linear-gradient(135deg,#667eea,#764ba2,#f093fb,#4facfe); }"
+    return f"""
+    .stApp {{
+        background-image: url("data:image/jpeg;base64,{b64(d)}");
+        background-size: cover; background-position: center;
+        background-repeat: no-repeat; background-attachment: fixed;
+    }}
+    @media (max-width: 800px), (orientation: portrait) {{
+        .stApp {{ background-image: url("data:image/jpeg;base64,{b64(m)}"); }}
+    }}"""
 
 st.markdown(f"""
 <style>
-.stApp {{ {bg_css(BG_FILE)} background-attachment: fixed; }}
+{bg_css(BG_NAME)}
 header[data-testid="stHeader"] {{ background: transparent; }}
 
 /* Translucent glass card over the background */
