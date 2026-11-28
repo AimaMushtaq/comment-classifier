@@ -5,7 +5,7 @@ st.set_page_config(page_title="Comment Classifier", page_icon="💬", layout="ce
 
 # ---------- Background image ----------
 # Change to "bg1", "bg2", "bg3" or "bg4" to switch the background
-BG_NAME = "bg4"
+BG_NAME = "bg1"
 
 def b64(path):
     with open(path, "rb") as f:
